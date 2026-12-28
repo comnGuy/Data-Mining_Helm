@@ -1,0 +1,89 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* sample rows standing in for readData.reg_aufgabe (the original lives on a local drive) */
+5          DATA readData_reg_aufgabe;
+6          	input y x1 x2 x3 x4 x5 x6 x7 x8 x9 x10;
+7          	datalines;
+68         ;
+69         RUN;
+
+NOTE: The data set WORK.READDATA_REG_AUFGABE has 60 observations and 11 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+70
+71
+72
+73         DATA reg_aufgabe;
+74         	set readData_reg_aufgabe;
+75         	*rename x=Raw_P;
+76         RUN;
+
+NOTE: There were 60 observations read from the data set WORK.READDATA_REG_AUFGABE.
+NOTE: The data set WORK.REG_AUFGABE has 60 observations and 11 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+77         /*
+78         PROC PRINT data = reg_aufgabe NOOBS;
+79         	title 'Tolle Daten';
+80         RUN;
+81         */
+82
+83         title 'Stepwise Selection';
+84         ods graphics on;
+NOTE: ODS Graphics is ON (format=SVG).
+85         proc phreg data=reg_aufgabe;
+86               model y= 	x1 x2 x3 x4 x5 x6 x7 x8 x9 x10
+87         				/ selection=stepwise slentry=0.25
+88                                       slstay=0.15 details;
+89         run;
+NOTE: Convergence criterion (GCONV=1E-8) satisfied.
+NOTE: PROCEDURE PHREG used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+90         ods graphics off;
+NOTE: ODS Graphics is OFF.
+91
+92
+93         title 'Best Subset Selection';
+94         ods graphics on;
+NOTE: ODS Graphics is ON (format=SVG).
+95         proc phreg data=reg_aufgabe plots=SURVIVAL;
+96               model y= 	x1 x2 x3 x4 x5 x6 x7 x8 x9 x10
+97         				/ selection=score  slentry=0.25 slstay=0.15 best=1 details;
+98         run;
+NOTE: PROCEDURE PHREG used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+99         ods graphics off;
+NOTE: ODS Graphics is OFF.
+100
+101
+102
+103        title 'Lasso';
+104        ods graphics on;
+NOTE: ODS Graphics is ON (format=SVG).
+105
+106        /*proc glmselect plots=all;*/
+107        proc glmselect plots=all;
+108              model y= 	x1 x2 x3 x4 x5 x6 x7 x8 x9 x10
+109        				/ selection=lasso details=all;
+110           run;
+NOTE: PROCEDURE GLMSELECT used (Total process time):
+      real time           0.13 seconds
+      cpu time            0.13 seconds
+      
+
+111        ods graphics off;
+NOTE: ODS Graphics is OFF.

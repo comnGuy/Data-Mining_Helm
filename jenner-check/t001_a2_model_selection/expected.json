@@ -1,0 +1,19 @@
+{
+  "_captured_at": "2026-12-28T06:01:22.109013Z",
+  "_captured_run_id": "r_21ec241284484ae286910b7cbc4185d1",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.REG_AUFGABE has 60 observations and 11 variables.",
+    "NOTE: Convergence criterion (GCONV=1E-8) satisfied.",
+    "NOTE: PROCEDURE GLMSELECT used (Total process time):"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}
