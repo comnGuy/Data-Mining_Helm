@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_a2_model_selection",
+  "source_file": "Aufgabe 2/a2.sas",
+  "source_blob_sha": "1c64bd1b7e8cd3b5327cc34c6362929acab48fb0",
+  "source_commit": "6bfb916ef3e273a749d0397aae62b76f80af6f90",
+  "notes": "Stepwise/score PHREG selection and GLMSELECT lasso from a2.sas; LIBNAME to local drive replaced by 60 simulated rows with the same column names (y, x1-x10); PROC steps unchanged; dm window commands dropped."
+}
